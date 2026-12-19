@@ -1,4 +1,7 @@
 package com.gzu.meeting.service;
 
-public interface MeetingFeedbackService {
+import com.baomidou.mybatisplus.spring.service.IService;
+import com.gzu.meeting.entity.MeetingFeedback;
+
+public interface MeetingFeedbackService extends IService<MeetingFeedback> {
 }
