@@ -1,4 +1,8 @@
 package com.gzu.meeting.service;
 
-public interface MeetingApprovalService {
+import com.baomidou.mybatisplus.spring.service.IService;
+import com.gzu.meeting.entity.MeetingApproval;
+
+/** 审批记录服务。 */
+public interface MeetingApprovalService extends IService<MeetingApproval> {
 }
