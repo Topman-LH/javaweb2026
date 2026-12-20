@@ -1,0 +1,23 @@
+# 生产环境配置：激活方式 --spring.profiles.active=prod
+# 下列环境变量必须由部署环境提供，本文件不写默认值，避免连接信息与密钥进入仓库
+#   DB_URL / DB_USERNAME / DB_PASSWORD / JWT_SECRET（至少 32 字节）
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+mybatis-plus:
+  configuration:
+    # 生产环境关闭控制台 SQL 明细输出，避免参数与业务数据刷屏
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+
+logging:
+  level:
+    root: warn
+    com.gzu.meeting: info
+
+meeting:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration: ${JWT_EXPIRATION:7200000}
