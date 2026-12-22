@@ -1,0 +1,22 @@
+﻿caseId,api,payload,expectedCode,expectedKeyword
+D01,/auth/login,"{""phone"": ""admin"", ""password"": ""111111""}",200,
+D02,/auth/login,"{""phone"": ""A001"", ""password"": ""A001""}",200,
+D03,/auth/login,"{""phone"": ""K003"", ""password"": ""K003""}",200,
+D04,/auth/login,"{""phone"": ""admin"", ""password"": ""654321""}",401,账号或密码错误
+D05,/auth/login,"{""phone"": ""13700000000"", ""password"": ""111111""}",401,账号或密码错误
+D06,/auth/login,"{""phone"": ""1380000000"", ""password"": ""111111""}",400,11 位数字
+D07,/auth/login,"{""phone"": ""1380000000a"", ""password"": ""111111""}",400,11 位数字
+D08,/auth/login,"{""phone"": """", ""password"": ""111111""}",400,账号不能为空
+D09,/auth/login,"{""phone"": ""admin"", ""password"": """"}",400,密码不能为空
+D10,/auth/login,"{""phone"": ""admin"", ""password"": ""12345""}",401,账号或密码错误
+D11,/auth/login,"{""phone"": ""A001"", ""password"": ""aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa""}",401,账号或密码错误
+D12,/auth/login,"{""phone"": "" admin"", ""password"": ""111111""}",400,11 位数字
+D13,/meetings,"{""title"": """", ""meetingType"": ""部门会议"", ""roomId"": 1, ""startTime"": ""2027-10-01T10:00:00"", ""endTime"": ""2027-10-01T11:00:00"", ""expectNum"": 5}",400,会议主题不能为空
+D14,/meetings,"{""title"": ""会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会会"", ""meetingType"": ""部门会议"", ""roomId"": 1, ""startTime"": ""2027-10-01T10:00:00"", ""endTime"": ""2027-10-01T11:00:00"", ""expectNum"": 5}",400,100 个字符
+D15,/meetings,"{""title"": ""2027 年边界测试会议"", ""meetingType"": ""部门会议"", ""roomId"": 1, ""startTime"": ""2027-10-01T10:00:00"", ""endTime"": ""2027-10-01T11:00:00"", ""expectNum"": 0}",400,至少为 1
+D16,/meetings,"{""title"": ""2027 年边界测试会议"", ""meetingType"": ""部门会议"", ""roomId"": 1, ""startTime"": ""2027-10-01T10:00:00"", ""endTime"": ""2027-10-01T11:00:00"", ""expectNum"": 501}",400,不能超过 500
+D17,/meetings,"{""meetingType"": ""部门会议"", ""roomId"": 1, ""startTime"": ""2027-10-01T10:00:00"", ""endTime"": ""2027-10-01T11:00:00"", ""expectNum"": 5}",400,会议主题不能为空
+D18,/meetings,"{""title"": ""2027 年边界测试会议"", ""meetingType"": ""部门会议"", ""startTime"": ""2027-10-01T10:00:00"", ""endTime"": ""2027-10-01T11:00:00"", ""expectNum"": 5}",400,会议室不能为空
+D19,/meetings,"{""title"": ""2027 年边界测试会议"", ""meetingType"": ""部门会议"", ""roomId"": 999, ""startTime"": ""2027-10-01T10:00:00"", ""endTime"": ""2027-10-01T11:00:00"", ""expectNum"": 5}",400,会议室不存在
+D20,/meetings,"{""title"": ""2027 年边界测试会议"", ""meetingType"": ""部门会议"", ""roomId"": 1, ""startTime"": ""2027-10-01T10:00:00"", ""endTime"": ""2027-10-01T11:00:00"", ""expectNum"": 31}",400,超过会议室容量
+D21,/meetings,"{""title"":""坏日期"",""meetingType"":""部门会议"",""roomId"":1,""startTime"":""2027/10/01 10:00"",""endTime"":""2027-10-01T11:00:00"",""expectNum"":5}",400,

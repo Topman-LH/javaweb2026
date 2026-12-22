@@ -1,0 +1,542 @@
+[
+ {
+  "id": "T01",
+  "name": "管理员登录签发 JWT",
+  "pass": true,
+  "detail": "{'tokenType': 'Bearer', 'expiresIn': 7200, 'userId': 6, 'userName': 'admin', 'userPhone': '13900000001', 'userRole': '管理员', 'deptId': 1, 'registerTime': '2025-12-20T09:00:00'}"
+ },
+ {
+  "id": "T02",
+  "name": "密码错误返回 401",
+  "pass": true,
+  "detail": "账号或密码错误"
+ },
+ {
+  "id": "T03",
+  "name": "登录参数为空 @Valid 拦截",
+  "pass": true,
+  "detail": "密码不能为空"
+ },
+ {
+  "id": "T04",
+  "name": "手机号格式非法 @Pattern 拦截",
+  "pass": true,
+  "detail": "账号格式不正确：手机号必须为 11 位数字，演示账号为 admin、AAA～LLL 或 A001 等"
+ },
+ {
+  "id": "T05",
+  "name": "不带令牌访问返回 401",
+  "pass": true,
+  "detail": "未携带 Token，请先登录"
+ },
+ {
+  "id": "T06",
+  "name": "篡改令牌签名返回 401",
+  "pass": true,
+  "detail": "Token 无效或已过期，请重新登录"
+ },
+ {
+  "id": "T07",
+  "name": "请求头不是 Bearer 前缀返回 401",
+  "pass": true,
+  "detail": "Token 格式错误，应为 'Bearer <token>'"
+ },
+ {
+  "id": "T08",
+  "name": "普通工作人员访问用户模块返回 403",
+  "pass": true,
+  "detail": "当前角色【普通工作人员】无权访问【users】模块"
+ },
+ {
+  "id": "T09",
+  "name": "普通工作人员对只读模块 POST 返回 403",
+  "pass": true,
+  "detail": "当前角色【普通工作人员】对【rooms】只有查看权限"
+ },
+ {
+  "id": "T10",
+  "name": "普通工作人员访问操作日志返回 403",
+  "pass": true,
+  "detail": "当前角色【普通工作人员】无权访问【logs】模块"
+ },
+ {
+  "id": "T11",
+  "name": "普通工作人员调用审批接口返回 403",
+  "pass": true,
+  "detail": "只有管理岗位可以审批会议"
+ },
+ {
+  "id": "T12",
+  "name": "普通工作人员访问部门模块返回 403",
+  "pass": true,
+  "detail": "当前角色【普通工作人员】无权访问【departments】模块"
+ },
+ {
+  "id": "T13",
+  "name": "普通工作人员会议列表数据隔离",
+  "pass": true,
+  "detail": "admin=22, user=6 ids=[1, 2, 6, 11, 19, 22]"
+ },
+ {
+  "id": "T14",
+  "name": "普通工作人员查看无关会议详情返回 403",
+  "pass": true,
+  "detail": "只能查看本人发起或参与的会议，或本部门发起的会议"
+ },
+ {
+  "id": "T15",
+  "name": "LambdaQueryWrapper + 分页插件",
+  "pass": true,
+  "detail": "total=22, pages=5"
+ },
+ {
+  "id": "T16",
+  "name": "XML where/if 动态 SQL 多条件查询",
+  "pass": true,
+  "detail": "[21]"
+ },
+ {
+  "id": "T17",
+  "name": "XML 动态 SQL 标题关键字 LIKE",
+  "pass": true,
+  "detail": "['产品版本迭代评审', '会议室改造方案评审', '创新项目立项评审', '研发部代码评审规范讨论']"
+ },
+ {
+  "id": "T18",
+  "name": "XML foreach 集合查询",
+  "pass": true,
+  "detail": "count=10"
+ },
+ {
+  "id": "T19",
+  "name": "会议主题缺失触发 @NotBlank",
+  "pass": true,
+  "detail": "会议主题不能为空"
+ },
+ {
+  "id": "T20",
+  "name": "预计人数 0 触发 @Min",
+  "pass": true,
+  "detail": "预计人数至少为 1"
+ },
+ {
+  "id": "T21",
+  "name": "结束时间早于开始时间返回 400",
+  "pass": true,
+  "detail": "结束时间必须晚于开始时间"
+ },
+ {
+  "id": "T22",
+  "name": "预计人数超过会议室容量返回 400",
+  "pass": true,
+  "detail": "预计人数 31 超过会议室容量 30"
+ },
+ {
+  "id": "T23",
+  "name": "同一会议室时间重叠返回 400",
+  "pass": true,
+  "detail": "该会议室在所选时间段已被预约，请改选时间或会议室"
+ },
+ {
+  "id": "T24",
+  "name": "停用会议室不可预约",
+  "pass": true,
+  "detail": "该会议室当前不可预约"
+ },
+ {
+  "id": "T25",
+  "name": "普通工作人员创建会议成功（服务端置待审批），管理员不可发起预约",
+  "pass": true,
+  "detail": "Success / 管理员为独立管理岗位，不参与预约会议，请使用普通工作人员账号发起"
+ },
+ {
+  "id": "T26",
+  "name": "新会议状态为待审批且发起人为当前用户",
+  "pass": true,
+  "detail": "{'meetingId': 27, 'meetingStatus': '待审批', 'organizerId': 3}"
+ },
+ {
+  "id": "T27",
+  "name": "发起人编辑待审批会议成功",
+  "pass": true,
+  "detail": "Success"
+ },
+ {
+  "id": "T28",
+  "name": "管理员审批成功",
+  "pass": true,
+  "detail": "审批通过成功"
+ },
+ {
+  "id": "T29",
+  "name": "审批后会议状态为已通过",
+  "pass": true,
+  "detail": "已通过"
+ },
+ {
+  "id": "T30",
+  "name": "审批通过触发器自动写入会议通知",
+  "pass": true,
+  "detail": "notices=1"
+ },
+ {
+  "id": "T31",
+  "name": "审批记录包含审批人、结论与意见",
+  "pass": true,
+  "detail": "[{'approvalId': 15, 'meetingId': 27, 'approverId': 6, 'approvalResult': '通过', 'opinion': '同意，请提前调试设备', 'approveTime': '2026-12-22T15:18:32'}]"
+ },
+ {
+  "id": "T32",
+  "name": "非待审批会议重复审批返回 400",
+  "pass": true,
+  "detail": "只有待审批的会议可以审批"
+ },
+ {
+  "id": "T33",
+  "name": "已通过会议不可修改",
+  "pass": true,
+  "detail": "只有待审批状态的会议可以修改"
+ },
+ {
+  "id": "T34",
+  "name": "非发起人普通工作人员取消会议返回 403",
+  "pass": true,
+  "detail": "只能取消本人发起的会议"
+ },
+ {
+  "id": "T35",
+  "name": "驳回流程写入驳回状态且不发通知",
+  "pass": true,
+  "detail": "Success"
+ },
+ {
+  "id": "T36",
+  "name": "邀请普通工作人员成功，管理员账号不可被邀请",
+  "pass": true,
+  "detail": "邀请已发送 / 管理员为独立管理岗位，不能被邀请为参会人员"
+ },
+ {
+  "id": "T37",
+  "name": "重复邀请返回 400",
+  "pass": true,
+  "detail": "该用户已在参会名单中"
+ },
+ {
+  "id": "T38",
+  "name": "邀请缺少用户编号 @NotNull 拦截",
+  "pass": true,
+  "detail": "参会用户不能为空"
+ },
+ {
+  "id": "T39",
+  "name": "普通工作人员替他人签到返回 403",
+  "pass": true,
+  "detail": "只能为本人签到"
+ },
+ {
+  "id": "T40",
+  "name": "签到写流水且触发器自动确认参会",
+  "pass": true,
+  "detail": "status=已确认, checkinTime=2026-12-22T15:18:32"
+ },
+ {
+  "id": "T41",
+  "name": "同一参会人重复签到返回 400",
+  "pass": true,
+  "detail": "该参会人已签到"
+ },
+ {
+  "id": "T42",
+  "name": "反馈评分 6 触发 @Max",
+  "pass": true,
+  "detail": "评分最高为 5"
+ },
+ {
+  "id": "T43",
+  "name": "反馈新增成功与唯一约束拦截，管理员不可代提交反馈",
+  "pass": true,
+  "detail": "Success / 记录已存在，违反唯一约束 / 会议反馈仅限普通工作人员本人提交，管理员不参与评分"
+ },
+ {
+  "id": "T44",
+  "name": "新增用户默认密码 123456 以 BCrypt 入库并可登录",
+  "pass": true,
+  "detail": "Success"
+ },
+ {
+  "id": "T45",
+  "name": "用户查询接口不返回密码哈希",
+  "pass": true,
+  "detail": "['userId', 'userName', 'userPhone', 'userRole', 'deptId', 'userEmail', 'registerTime']"
+ },
+ {
+  "id": "T46",
+  "name": "修改密码后新密码可登录",
+  "pass": true,
+  "detail": "Success"
+ },
+ {
+  "id": "T47",
+  "name": "用户角色不合法触发 @Pattern",
+  "pass": true,
+  "detail": "角色取值不合法"
+ },
+ {
+  "id": "T48",
+  "name": "外键 RESTRICT 拦截删除有用户的部门",
+  "pass": true,
+  "detail": "该记录存在关联业务数据，不能删除或修改"
+ },
+ {
+  "id": "T49",
+  "name": "CHECK 约束拦截容量为 0 的会议室",
+  "pass": true,
+  "detail": "数据不满足 CHECK 约束（取值范围或大小关系不合法）"
+ },
+ {
+  "id": "T50",
+  "name": "唯一约束拦截重复部门名称",
+  "pass": true,
+  "detail": "记录已存在，违反唯一约束"
+ },
+ {
+  "id": "T51",
+  "name": "路径参数类型不匹配返回 400",
+  "pass": true,
+  "detail": "参数 id 类型不正确"
+ },
+ {
+  "id": "T52",
+  "name": "分页第二页数据不重复",
+  "pass": true,
+  "detail": "[28, 27, 22, 21, 18] / [17, 16, 15, 14, 13]"
+ },
+ {
+  "id": "T53",
+  "name": "总览统计接口",
+  "pass": true,
+  "detail": "{'meetingTotal': 24, 'meetingApproved': 1, 'userTotal': 254, 'roomTotal': 18, 'participantTotal': 45, 'meetingPending': 2, 'noticeTotal': 13, 'roomAvailable': 18}"
+ },
+ {
+  "id": "T54",
+  "name": "视图 v_room_usage 统计",
+  "pass": true,
+  "detail": "[{'roomId': 1, 'roomName': '第一会议室', 'capacity': 30, 'meetingCount': 3, 'approvedCount': 2}]"
+ },
+ {
+  "id": "T55",
+  "name": "参会状态分布统计",
+  "pass": true,
+  "detail": "[{'attendStatus': '已确认', 'cnt': 27}, {'attendStatus': '待确认', 'cnt': 17}, {'attendStatus': '已拒绝', 'cnt': 1}]"
+ },
+ {
+  "id": "T56",
+  "name": "Knife4j 文档页面可访问",
+  "pass": true,
+  "detail": "knife4j"
+ },
+ {
+  "id": "T57",
+  "name": "健康检查接口免登录可访问",
+  "pass": true,
+  "detail": "{'status': 'UP', 'service': 'meeting-platform', 'database': 'UP', 'time': '2026-12-22T15:18:33.189838'}"
+ },
+ {
+  "id": "T58",
+  "name": "注册成功且密码 BCrypt 入库后可登录",
+  "pass": true,
+  "detail": "Success"
+ },
+ {
+  "id": "T59",
+  "name": "重复手机号注册返回 400",
+  "pass": true,
+  "detail": "该手机号已注册"
+ },
+ {
+  "id": "T60",
+  "name": "注册密码过短触发 @Size",
+  "pass": true,
+  "detail": "密码长度需在 6~32 位之间"
+ },
+ {
+  "id": "T61",
+  "name": "注册用户入库且列表不返回密码哈希",
+  "pass": true,
+  "detail": "{'userId': 255, 'userName': '注册测试员', 'userPhone': '13899990088', 'userRole': '普通工作人员', 'deptId': 2, 'userEmail': 'reg88@example.com', 'registerTime': '2026-12-22T15:18:33'}"
+ },
+ {
+  "id": "T62",
+  "name": "会议详情 VO 多表关联查询",
+  "pass": true,
+  "detail": "{'meetingId': 1, 'roomName': '第三会议室', 'organizerName': 'A001', 'deptName': '行政部', 'capacity': 100}"
+ },
+ {
+  "id": "T63",
+  "name": "普通工作人员可查看本人参与的会议详情 VO",
+  "pass": true,
+  "detail": "第一会议室"
+ },
+ {
+  "id": "T64",
+  "name": "普通工作人员查看无关会议详情 VO 返回 403",
+  "pass": true,
+  "detail": "只能查看本人发起或参与的会议，或本部门发起的会议"
+ },
+ {
+  "id": "T65",
+  "name": "状态变更日志记录处理人、时间与备注",
+  "pass": true,
+  "detail": "[{'statusLogId': 1, 'meetingId': 1, 'fromStatus': None, 'toStatus': '待审批', 'operatorId': 1, 'operatorName': 'A001', 'remark': '发起会议预约', 'operTime': '2026-11-20T10:00:00'}]"
+ },
+ {
+  "id": "T66",
+  "name": "取消分支写入状态日志",
+  "pass": true,
+  "detail": "{'statusLogId': 23, 'meetingId': 13, 'fromStatus': '待审批', 'toStatus': '已取消', 'operatorId': 15, 'operatorName': 'J001', 'remark': '供应商临时改期，取消会议', 'operTime': '2026-12-04T09:30:00'}"
+ },
+ {
+  "id": "T67",
+  "name": "参会明细 VO 视图联表查询",
+  "pass": true,
+  "detail": "[{'participantId': 10, 'meetingId': 1, 'title': '2026 年度工作总结会', 'startTime': '2026-12-05T09:00:00', 'userId': 9, 'userName': 'F001', 'userPhone': '13800000007', 'deptId': 6, 'attendStatus': '待确认', 'checkinTime': None, 'hasCheckin': False}]"
+ },
+ {
+  "id": "T68",
+  "name": "审批明细 VO 视图联表查询",
+  "pass": true,
+  "detail": "[{'approvalId': 1, 'meetingId': 1, 'title': '2026 年度工作总结会', 'approverId': 6, 'approverName': 'admin', 'approvalResult': '通过', 'opinion': '年度总结会安排合理，同意召开。', 'approveTime': '2026-11-21T09:15:00'}]"
+ },
+ {
+  "id": "T69",
+  "name": "会议室使用统计返回 RoomUsageVO",
+  "pass": true,
+  "detail": "[{'roomId': 1, 'roomName': '第一会议室', 'capacity': 30, 'meetingCount': 3, 'approvedCount': 2}]"
+ },
+ {
+  "id": "T70",
+  "name": "新建并审批的会议有完整状态轨迹",
+  "pass": true,
+  "detail": "[{'statusLogId': 58, 'meetingId': 27, 'fromStatus': None, 'toStatus': '待审批', 'operatorId': 3, 'operatorName': 'B002', 'remark': '发起会议预约', 'operTime': '2026-12-22T15:18:32'}, {'statusLogId': 59, 'meetingId': 27, 'fromStatus': '待审批', 'toStatus': '已通过', 'operatorId': 6, 'operatorName': 'admin', 'remark': '同意，请提前调试设备', 'operTime': '2026-12-22T15:18:32'}]"
+ },
+ {
+  "id": "T71",
+  "name": "已通过会议结束变为已结束并记录日志",
+  "pass": true,
+  "detail": "Success"
+ },
+ {
+  "id": "T72",
+  "name": "待审批会议不能直接结束",
+  "pass": true,
+  "detail": "只有已通过的会议可以结束"
+ },
+ {
+  "id": "T73",
+  "name": "已驳回会议不能取消",
+  "pass": true,
+  "detail": "只有待审批或已通过的会议可以取消"
+ },
+ {
+  "id": "T74",
+  "name": "已结束会议不能取消",
+  "pass": true,
+  "detail": "该会议已结束或已取消，不能再次取消"
+ },
+ {
+  "id": "T75",
+  "name": "普通工作人员不能结束他人发起的会议",
+  "pass": true,
+  "detail": "只能结束本人发起的会议"
+ },
+ {
+  "id": "T76",
+  "name": "取消流程写入状态日志并触发取消通知",
+  "pass": true,
+  "detail": "[{'statusLogId': 65, 'meetingId': 30, 'fromStatus': None, 'toStatus': '待审批', 'operatorId': 3, 'operatorName': 'B002', 'remark': '发起会议预约', 'operTime': '2026-12-22T15:18:34'}, {'statusLogId': 66, 'meetingId': 30, 'fromStatus': '待审批', 'toStatus': '已取消', 'operatorId': 3, 'operatorName': 'B002', 'remark': '取消会议', 'operTime': '2026-12-22T15:18:34'}]"
+ },
+ {
+  "id": "T77",
+  "name": "并发预约同一会议室仅一笔成功",
+  "pass": true,
+  "detail": "[(200, 200, 'Success'), (200, 400, '该会议室在所选时间段已被预约，请改选时间或会议室')] saved=1"
+ },
+ {
+  "id": "T78",
+  "name": "会议列表导出 CSV 且与查询结果一致",
+  "pass": true,
+  "detail": "status=200 rows=27"
+ },
+ {
+  "id": "T79",
+  "name": "未登录导出被拦截返回 401",
+  "pass": true,
+  "detail": "{\"code\":401,\"message\":\"未携带 Token，请先登录\",\"data\":null}"
+ },
+ {
+  "id": "T80",
+  "name": "被邀请人消息中可见参会邀请及待确认状态与会议状态",
+  "pass": true,
+  "detail": "{'messageId': 58, 'userId': 8, 'meetingId': 32, 'messageType': '参会邀请', 'content': '您被邀请参加《消息确认闭环测试会议》，时间 2027-06-01 10:00 至 2027-06-01 11:00，地点：第十一会议室（研发楼）。请点击右上角铃铛图标确认是否出席。', 'isRead': 0, 'createTime': '2026-12-22T15:18:34', 'participantId': 46, 'attendStatus': '待确认', 'checkinTime': None, 'meetingStatus': '已通过', 'meetingTitle': '消息确认闭环测试会议'}"
+ },
+ {
+  "id": "T81",
+  "name": "非本人不能操作他人的参会邀请消息",
+  "pass": true,
+  "detail": "只能操作本人的消息"
+ },
+ {
+  "id": "T82",
+  "name": "在消息中确认出席并自动标为已读",
+  "pass": true,
+  "detail": "Success / 已确认"
+ },
+ {
+  "id": "T83",
+  "name": "在消息中现场签到并回填签到时间，重复签到被拦截",
+  "pass": true,
+  "detail": "2026-12-22T15:18:34 / 该参会人已签到"
+ },
+ {
+  "id": "T84",
+  "name": "参会人员按“我邀请的人”隔离：被邀请人看不到别人的邀请列表，发起人可见且状态已确认",
+  "pass": true,
+  "detail": "007own=False, detail=只能查看本人发起或本部门会议的参会记录"
+ },
+ {
+  "id": "T85",
+  "name": "管理员不接收会议消息，消息接口返回 403",
+  "pass": true,
+  "detail": "管理员为平台管理岗位，不接收会议消息 / 管理员为平台管理岗位，不接收会议消息"
+ },
+ {
+  "id": "T86",
+  "name": "部门管理员可以审批本部门成员发起的会议",
+  "pass": true,
+  "detail": "Success / 已通过"
+ },
+ {
+  "id": "T87",
+  "name": "部门管理员不能发起会议预约",
+  "pass": true,
+  "detail": "部门管理员只有本部门会议的审批权限，其他操作为只读"
+ },
+ {
+  "id": "T88",
+  "name": "部门管理员不能审批其他部门发起的会议",
+  "pass": true,
+  "detail": "部门管理员只能审批本部门成员发起的会议"
+ },
+ {
+  "id": "T89",
+  "name": "部门管理员只能查看本部门用户与部门",
+  "pass": true,
+  "detail": "users=22, depts=1"
+ },
+ {
+  "id": "T90",
+  "name": "部门管理员不接收会议消息、无操作日志权限，会议列表按本部门隔离",
+  "pass": true,
+  "detail": "msg=当前角色【部门管理员】无权访问【messages】模块, log=当前角色【部门管理员】无权访问【logs】模块, meetings=5"
+ }
+]
